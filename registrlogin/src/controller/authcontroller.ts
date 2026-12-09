@@ -4,7 +4,7 @@ import User from "../model/schema.js";
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 
-const SECRET_KEY = "mysecretkey";
+
 
 export const regUser = async(req:Request,res:Response)=>{
     try{
@@ -62,7 +62,7 @@ export const loginUser = async(req:Request,res:Response)=>{
             message:"invalid password"
         })
     }
-    const token = jwt.sign({_id:user._id,email:user.email},SECRET_KEY,{expiresIn:"1d"})
+    const token = jwt.sign({_id:user._id,email:user.email},process.env.SECRET_KEY as string,{expiresIn:"1d"})
     res.status(200).json({
         message:"login successfull",
         token
